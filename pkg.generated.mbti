@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "1483910393/moonnav"
+
+import {
+  "1483910393/moonnav/detour",
+  "1483910393/moonnav/io",
+  "1483910393/moonnav/math",
+  "1483910393/moonnav/mesh",
+}
+
+// Values
+pub fn build_navmesh_2d(Array[@math.Vec2], Array[Array[@math.Vec2]], max_vertices? : Int32) -> @mesh.NavMesh raise
+
+pub fn find_path(@mesh.NavMesh, @math.Vec2, @math.Vec2, filter? : @mesh.QueryFilter) -> @detour.PathResult raise @detour.QueryError
+
+pub fn parse_map_json(StringView) -> @io.Map2D raise @io.FormatError
+
+pub fn parse_obj(StringView) -> @io.TriMesh raise @io.FormatError
+
+pub fn render_svg(@mesh.NavMesh, path? : @detour.PathResult) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @io {type FormatError}
+
+pub using @math {type GeometryError}
+
+pub using @io {type Map2D}
+
+pub using @mesh {type MeshError}
+
+pub using @mesh {type NavMesh}
+
+pub using @mesh {type NearestPolygon}
+
+pub using @detour {type PathResult}
+
+pub using @detour {type QueryError}
+
+pub using @mesh {type QueryFilter}
+
+pub using @io {type TriMesh}
+
+pub using @math {type Vec2}
+
+pub using @math {type Vec3}
+
+// Traits

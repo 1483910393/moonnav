@@ -1,0 +1,6 @@
+import {
+  "1483910393/moonnav",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
