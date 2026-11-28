@@ -45,15 +45,19 @@ pub fn is_convex(ring : Array[Vec2]) -> Bool {
   }
   let mut turned = false
   for i in 0..<ring.length() {
-    let side = orient2d(
-      ring[i],
-      ring[(i + 1) % ring.length()],
-      ring[(i + 2) % ring.length()],
-    )
-    if side < 0 {
-      return false
+    let a = ring[i]
+    let b = ring[(i + 1) % ring.length()]
+    for j in 0..<ring.length() {
+      let point = ring[j]
+      if i != j && point == a {
+        return false
+      }
+      let side = orient2d(a, b, point)
+      if side < 0 {
+        return false
+      }
+      turned = turned || side > 0
     }
-    turned = turned || side > 0
   }
   turned
 }

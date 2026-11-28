@@ -76,3 +76,21 @@ test "holes may not touch the outline or each other" {
     }
   }
 }
+
+///|
+test "self-intersecting stars and repeated positions are not convex" {
+  let points = [
+    @math.Vec2::new(0, 0),
+    @math.Vec2::new(4, 0),
+    @math.Vec2::new(5, 3),
+    @math.Vec2::new(2, 5),
+    @math.Vec2::new(-1, 3),
+  ]
+  assert_true(@math.is_convex(points))
+  assert_false(
+    @math.is_convex([points[0], points[2], points[4], points[1], points[3]]),
+  )
+  let repeated = points.copy()
+  repeated.push(points[0])
+  assert_false(@math.is_convex(repeated))
+}
