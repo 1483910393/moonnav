@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "1483910393/moonnav/detour"
+
+import {
+  "1483910393/moonnav/math",
+  "1483910393/moonnav/mesh",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn find_corridor(@mesh.NavMesh, @math.Vec2, @math.Vec2, filter? : @mesh.QueryFilter) -> Corridor raise QueryError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror QueryError {
+  PointOutside(@math.Vec2)
+  Unreachable(start~ : @math.Vec2, goal~ : @math.Vec2)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Corridor {
+  polygons : Array[Int32]
+  portals : Array[@mesh.Portal]
+}
+
+// Type aliases
+
+// Traits
