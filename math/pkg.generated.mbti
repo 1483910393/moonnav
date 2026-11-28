@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "1483910393/moonnav/math"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn contains_convex(Array[Vec2], Vec2) -> Bool
+
+pub fn on_segment(Vec2, Vec2, Vec2) -> Bool
+
+pub fn orient2d(Vec2, Vec2, Vec2) -> Int32
+
+pub fn segments_intersect(Vec2, Vec2, Vec2, Vec2) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Aabb2 {
+  min : Vec2
+  max : Vec2
+}
+pub fn Aabb2::contains(Self, Vec2) -> Bool
+pub fn Aabb2::distance_squared(Self, Vec2) -> Double
+pub fn Aabb2::from_point(Vec2) -> Self
+pub fn Aabb2::union(Self, Self) -> Self
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Aabb3 {
+  min : Vec3
+  max : Vec3
+}
+pub fn Aabb3::expand(Self, Vec3) -> Self
+pub fn Aabb3::from_point(Vec3) -> Self
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Vec2 {
+  x : Double
+  y : Double
+}
+pub fn Vec2::distance(Self, Self) -> Double
+pub fn Vec2::distance_squared(Self, Self) -> Double
+pub fn Vec2::is_finite(Self) -> Bool
+pub fn Vec2::new(Double, Double) -> Self
+pub fn Vec2::on_ground(Self) -> Vec3
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Vec3 {
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Vec3::new(Double, Double, Double) -> Self
+pub fn Vec3::xz(Self) -> Vec2
+
+// Type aliases
+
+// Traits
