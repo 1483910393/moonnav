@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "1483910393/moonnav/io"
+
+import {
+  "1483910393/moonnav/math",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_map_json(StringView) -> Map2D raise FormatError
+
+pub fn parse_obj(StringView) -> TriMesh raise FormatError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror FormatError {
+  InvalidJsonMap(String)
+  InvalidObj(line~ : Int32, message~ : String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Map2D {
+  boundary : Array[@math.Vec2]
+  holes : Array[Array[@math.Vec2]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TriMesh {
+  vertices : Array[@math.Vec3]
+  triangles : Array[(Int32, Int32, Int32)]
+}
+
+// Type aliases
+
+// Traits
