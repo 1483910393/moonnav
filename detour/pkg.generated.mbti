@@ -10,6 +10,10 @@ import {
 // Values
 pub fn find_corridor(@mesh.NavMesh, @math.Vec2, @math.Vec2, filter? : @mesh.QueryFilter) -> Corridor raise QueryError
 
+pub fn find_path(@mesh.NavMesh, @math.Vec2, @math.Vec2, filter? : @mesh.QueryFilter) -> PathResult raise QueryError
+
+pub fn string_pull(@math.Vec2, @math.Vec2, Array[@mesh.Portal]) -> Array[@math.Vec2]
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror QueryError {
@@ -22,6 +26,13 @@ pub(all) suberror QueryError {
 pub(all) struct Corridor {
   polygons : Array[Int32]
   portals : Array[@mesh.Portal]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PathResult {
+  corridor : Corridor
+  points : Array[@math.Vec2]
+  length : Double
 }
 
 // Type aliases
