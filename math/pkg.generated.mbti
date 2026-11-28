@@ -9,13 +9,27 @@ import {
 // Values
 pub fn contains_convex(Array[Vec2], Vec2) -> Bool
 
+pub fn is_convex(Array[Vec2]) -> Bool
+
+pub fn locate_point(Array[Vec2], Vec2) -> PointLocation
+
+pub fn normalize_ring(Array[Vec2], clockwise? : Bool) -> Array[Vec2] raise GeometryError
+
 pub fn on_segment(Vec2, Vec2, Vec2) -> Bool
 
 pub fn orient2d(Vec2, Vec2, Vec2) -> Int32
 
 pub fn segments_intersect(Vec2, Vec2, Vec2, Vec2) -> Bool
 
+pub fn triangulate(Array[Vec2], Array[Array[Vec2]]) -> Triangulation raise GeometryError
+
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror GeometryError {
+  InvalidRing(String)
+  InvalidHole(String)
+  TriangulationFailed
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug, @json.ToJson)
@@ -35,6 +49,19 @@ pub(all) struct Aabb3 {
 }
 pub fn Aabb3::expand(Self, Vec3) -> Self
 pub fn Aabb3::from_point(Vec3) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointLocation {
+  Outside
+  Boundary
+  Inside
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Triangulation {
+  vertices : Array[Vec2]
+  triangles : Array[Array[Int32]]
+}
 
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Vec2 {
