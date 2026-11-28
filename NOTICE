@@ -1,0 +1,13 @@
+MoonNav
+Copyright 2026 MoonNav contributors
+
+Algorithm references (no third-party source or assets distributed):
+- RecastNavigation (zlib): industrial navigation mesh design, corridor
+  queries and portals. https://github.com/recastnavigation/recastnavigation
+- Digesting Duck, Simple Stupid Funnel Algorithm: funnel description.
+  https://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html
+- Michael Cui, Daniel D. Harabor and Alban Grastien, Compromise-free
+  Pathfinding on a Navigation Mesh, IJCAI 2017 (future algorithm baseline).
+  https://doi.org/10.24963/ijcai.2017/70
+
+All bundled example and test geometries were authored for MoonNav.
