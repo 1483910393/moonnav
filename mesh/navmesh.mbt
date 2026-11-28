@@ -35,6 +35,7 @@ struct Polygon {
 pub struct NavMesh {
   priv points : Array[@math.Vec2]
   priv polygons : Array[Polygon]
+  priv tree : BvTree
 }
 
 ///|
@@ -119,7 +120,13 @@ pub fn NavMesh::from_polygons(
       }
     }
   }
-  { points: points.copy(), polygons, }
+  let bounds = polygons.map(polygon => bounds_for_polygon(points, polygon))
+  let ids = Array::makei(polygons.length(), i => i)
+  {
+    points: points.copy(),
+    polygons,
+    tree: build_bv_tree(ids, bounds, polygons),
+  }
 }
 
 ///|

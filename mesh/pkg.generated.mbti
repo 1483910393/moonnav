@@ -21,11 +21,21 @@ pub struct NavMesh {
   // private fields
 }
 pub fn NavMesh::center(Self, Int32) -> @math.Vec2?
+pub fn NavMesh::containing_polygons(Self, @math.Vec2, filter? : QueryFilter) -> Array[Int32]
 pub fn NavMesh::from_polygons(Array[@math.Vec2], Array[PolygonSpec]) -> Self raise MeshError
+pub fn NavMesh::locate_polygon(Self, @math.Vec2, filter? : QueryFilter) -> Int32?
+pub fn NavMesh::nearest_polygon(Self, @math.Vec2, filter? : QueryFilter) -> NearestPolygon?
 pub fn NavMesh::polygon_cost(Self, Int32, QueryFilter) -> Double?
 pub fn NavMesh::polygon_count(Self) -> Int32
 pub fn NavMesh::polygon_vertices(Self, Int32) -> Array[@math.Vec2]?
 pub fn NavMesh::portals(Self, Int32) -> Array[Portal]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NearestPolygon {
+  polygon : Int32
+  point : @math.Vec2
+  distance_squared : Double
+}
 
 type Polygon
 
