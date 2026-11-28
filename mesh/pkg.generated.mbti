@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "1483910393/moonnav/mesh"
+
+import {
+  "1483910393/moonnav/math",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MeshError {
+  InvalidMesh(String)
+  InvalidFilter(String)
+}
+
+// Types and methods
+pub struct NavMesh {
+  // private fields
+}
+pub fn NavMesh::center(Self, Int32) -> @math.Vec2?
+pub fn NavMesh::from_polygons(Array[@math.Vec2], Array[PolygonSpec]) -> Self raise MeshError
+pub fn NavMesh::polygon_cost(Self, Int32, QueryFilter) -> Double?
+pub fn NavMesh::polygon_count(Self) -> Int32
+pub fn NavMesh::polygon_vertices(Self, Int32) -> Array[@math.Vec2]?
+pub fn NavMesh::portals(Self, Int32) -> Array[Portal]
+
+type Polygon
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PolygonSpec {
+  vertices : Array[Int32]
+  area : Int32
+  flags : UInt32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Portal {
+  from : Int32
+  to : Int32
+  left : @math.Vec2
+  right : @math.Vec2
+}
+
+pub struct QueryFilter {
+  // private fields
+}
+pub fn QueryFilter::minimum_cost(Self) -> Double
+pub fn QueryFilter::new(include_flags? : UInt32, exclude_flags? : UInt32, area_costs? : Array[(Int32, Double)]) -> Self raise MeshError
+pub impl Default for QueryFilter
+
+// Type aliases
+
+// Traits
