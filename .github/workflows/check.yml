@@ -34,11 +34,18 @@ jobs:
           Invoke-WebRequest https://cli.moonbitlang.com/install/powershell.ps1 -OutFile $installer
           & $installer
           Join-Path $HOME '.moon/bin' | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Configure Windows native compiler
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: x64
       - name: Check and test every backend
         run: |
           moon version --all
           moon check --deny-warn --target all
           moon test --target all
+      - name: Run the 2D demo
+        run: moon run examples/basic_2d -- summary
       - name: Verify formatting and public interfaces
         run: |
           moon fmt --check
